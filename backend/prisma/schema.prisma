@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model users {
+  id       Int    @id @default(autoincrement()) @db.UnsignedInt
+  username String @unique(map: "username") @default("0") @db.VarChar(255)
+  email    String @unique(map: "email") @default("0") @db.VarChar(255)
+  password    String @default("0") @db.VarChar(255)
+}
